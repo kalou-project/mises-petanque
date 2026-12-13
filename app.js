@@ -273,6 +273,25 @@ $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(L.join('\n'));$('copied').textContent='Résumé copié, vous pouvez le coller dans un SMS.'}
   catch(e){$('copied').textContent='Copie refusée par le navigateur.'}
 };
+$('bkSave').onclick=async()=>{
+  save();const d=new Date(),z=n=>String(n).padStart(2,'0');
+  const name=`mises-petanque-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}h${z(d.getMinutes())}.json`;
+  const txt=JSON.stringify({app:'mises-petanque',v:1,date:d.toISOString(),data:S});
+  const f=new File([txt],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Sauvegarde mises pétanque'});toast('Sauvegarde prête');return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Sauvegarde téléchargée');
+};
+$('bkLoad').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
+$('bkFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  let o;try{o=JSON.parse(await file.text())}catch(err){o=null}
+  if(!o||o.app!=='mises-petanque'||!o.data||typeof o.data!=='object'||typeof o.data.teams!=='number'){toast('Ce fichier n\'est pas une sauvegarde de l\'app.');return}
+  const when=o.date?new Date(o.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'?';
+  if(!confirm(`Restaurer la sauvegarde du ${when} (${o.data.teams} équipes) ? Les données actuelles de ce téléphone seront remplacées.`))return;
+  try{localStorage.setItem(KEY,JSON.stringify(o.data))}catch(err){toast('Restauration impossible.');return}
+  location.reload();
+};
 $('reset').onclick=()=>{const trk=S.trk,all=S.all;S={...clone(DEF),trk,all};fill()};
 fill();
 }
