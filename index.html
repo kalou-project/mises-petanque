@@ -129,7 +129,7 @@ tr.refund .amt{color:var(--acc)}
 <div class="f" hidden><label for="restWin">Reste des arrondis<small>Ajouté au vainqueur de chaque concours, ou gardé</small></label><select id="restWin"><option value="1">Au vainqueur</option><option value="0">À la caisse</option></select></div>
 </section>
 
-<section>
+<section hidden>
 <h2>Partage entre A, B et C</h2>
 <small>Les mises sont d'abord rendues aux équipes qui y ont droit. Ce qui reste est partagé ainsi (%), le total doit faire 100.</small>
 <div class="three">
@@ -144,8 +144,8 @@ tr.refund .amt{color:var(--acc)}
 <div><label for="nC">C (0 gagnée)</label><input id="nC" inputmode="numeric"></div>
 </div>
 <div class="act" style="margin-top:8px"><button class="ghost" id="reest">Ré-estimer les équipes</button></div>
-<div class="warn" id="warnTop"></div>
 </section>
+<div class="warn" id="warnTop"></div>
 
 <div id="cards"></div>
 
@@ -153,7 +153,7 @@ tr.refund .amt{color:var(--acc)}
 <div class="act" style="margin-top:0"><button id="copy">Copier le résumé</button><button class="ghost" id="reset">Remettre l'exemple</button></div>
 <p class="note" id="copied" aria-live="polite"></p>
 <p class="note">« Mini € » fixe la remise minimum d'un tour (laissez vide pour la valeur par défaut, en gris). Le coefficient règle l'écart entre les tours : à 2, une équipe touche deux fois plus qu'à 1. Exemple pré-rempli : 64 doublettes à 10 €. Vos réglages restent enregistrés sur ce téléphone.</p>
-<p class="note">Version 17 du 13/12/2026</p>
+<p class="note">Version 18 du 13/12/2026</p>
 </section>
 </div>
 

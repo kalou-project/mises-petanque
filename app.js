@@ -14,7 +14,7 @@ if(S.smallBy&&typeof S.smallBy.d!=='object')S.smallBy=clone(DEF.smallBy);
 S.retType='none';S.ret=0;S.arr=1;S.restWin=true;
 if(!['d','t'].includes(S.fmt))S.fmt='d';S.rmin=S.rminBy[S.fmt];S._f=S.fmt;
 if(!S.halfN)S.halfN={A:0,B:2,C:1};delete S.half1;if(S.minR&&S.minR.C===false)S.minR.C=true;
-if(S.share&&S.share.A===50&&S.share.B===35&&S.share.C===15)S.share={A:60,B:35,C:5};
+S.share={A:60,B:35,C:5};S.nEdited=false;
 if(!['T','A','B','C'].includes(S.cur))S.cur='T';if(!['A','B','C'].includes(S.pick))S.pick='A';if(!S.asg||typeof S.asg!=='object')S.asg={};if(!['calc','trk'].includes(S.view))S.view='calc';
 const $=id=>document.getElementById(id);
 const eur=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:Math.abs(v%1)>0.001?2:0,maximumFractionDigits:2}).format(v);
@@ -22,6 +22,8 @@ const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?
 const fr=v=>String(v).replace('.',',');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const estN=()=>{const a=Math.round(S.teams/4),c=Math.round(S.teams/4);return{A:a,B:Math.max(0,S.teams-a-c),C:c}};
+// Équipes par concours : la répartition de l'onglet Équipes si toutes les équipes y sont placées, sinon l'estimation
+const autoN=()=>{const k={A:0,B:0,C:0};let t=0;for(const x in S.asg)if(+x<=S.teams&&k[S.asg[x]]!=null){k[S.asg[x]]++;t++}return S.teams>0&&t===S.teams?k:estN()};
 const ord=k=>k===1?'1re':k+'e';
 const rname=r=>r<=2?'de la finale':r<=4?'des demi-finales':r<=8?'des quarts':r<=16?'des huitièmes':r<=32?'des seizièmes':r<=64?'des 32es':`du tour à ${r}`;
 const COL={A:'#1f3d73',B:'#4a7bb7',C:'#8b6f52'};
@@ -44,7 +46,7 @@ function syncFmt(){
 function calc(){
   syncFmt();S.miseBy[S.fmt]=S.mise;
   S.teams=Math.max(0,Math.round(S.teams));
-  if(!S.n)S.n=estN();
+  S.n=autoN();
   const total=S.teams*S.mise;
   const ret=S.retType==='pct'?total*S.ret/100:S.retType==='eq'?S.teams*S.ret:0;
   const pot=Math.max(0,total-ret+S.ajout);
