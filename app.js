@@ -201,8 +201,8 @@ function track(){
       :`<p class="note">Marquez d'abord les gagnants de la phase précédente.</p>`;
     return `<div class="ph"><div class="phh"><b>${p.label}</b><small>${ord(p.tot)} partie gagnée</small></div>
     <div class="give" style="background:${COL[id]}">Donner<b>${eur(p.amt)}</b>à chaque équipe${p.refund?' (mise rendue)':''}</div>
-    <small>${pd} payée${pd>1?'s':''} sur ${p.w} · ${eur(pd*p.amt)} remis</small>
-    <div class="grid">${g}</div>
+    <div class="cnt${pd>=p.w?' full':''}"><b>${pd} / ${p.w}</b><span>${pd>=p.w?'Complet : tour terminé':'équipes payées'}<br>${eur(pd*p.amt)} remis</span></div>
+    <div class="grid${pd>=p.w?' full':''}">${g}</div>
     <button class="link" data-all="${id+p.i}">${all?'Ne montrer que les équipes qualifiées':'Afficher toutes les équipes'}</button></div>`}).join('')||'<p class="note">Aucun tour payé dans ce concours.</p>';
   $('trkTot').innerHTML=`<div><span>Remis</span><b>${eur(given)}</b></div><div><span>Reste à remettre</span><b>${eur(Math.max(0,due-given))}</b></div><div><span>Part du ${id}</span><b>${eur(c.cp)}</b></div>`;
   $('trkTitle').innerHTML=`Concours ${id}<span style="color:${COL[id]}">vainqueur ${eur(c.win)}</span>`;
@@ -254,6 +254,8 @@ $('phases').addEventListener('click',e=>{
   if(b.dataset.a){const t=b.dataset.a;if(S.asg[t]===S.pick){delete S.asg[t];toast(`Équipe ${t} retirée du ${S.pick}`)}else{S.asg[t]=S.pick;toast(`Équipe ${t} → concours ${S.pick}`)}calc();return}
   const T=S.trk[S.cur],p=b.dataset.p,t=b.dataset.t;
   T[p]=T[p]||{};const ph=R.c[S.cur].paid.find(x=>x.i==p),key=S.cur+p+'-'+t;
+  const nb=Object.values(T[p]).filter(s=>s>=1).length;
+  if(!T[p][t]&&nb>=ph.w){toast(`Tour complet : ${ph.w} équipes déjà payées. Pour en changer une, touchez deux fois une équipe payée pour l'annuler.`);return}
   if(!T[p][t]){T[p][t]=2;undoKey=null;toast(`Équipe ${t} gagnante : ${eur(ph.amt)} donnés`)}
   else if(undoKey===key){delete T[p][t];undoKey=null;toast(`Équipe ${t} : paiement annulé`)}
   else{undoKey=key;clearTimeout(undoT);undoT=setTimeout(()=>undoKey=null,4000);toast(`Équipe ${t} déjà payée. Touchez encore pour annuler.`);return}

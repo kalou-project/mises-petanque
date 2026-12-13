@@ -68,6 +68,11 @@ td input::placeholder{color:var(--mute);opacity:.8}
 .chead small{color:inherit;opacity:.9}
 .give{border-radius:12px;padding:10px 14px;color:#fff;margin:8px 0;font-size:17px;font-weight:600}
 .give b{font-size:30px;font-weight:800;margin:0 4px}
+.cnt{display:flex;align-items:center;gap:12px;margin:8px 0;padding:8px 14px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.cnt b{flex:none;font-size:34px;font-weight:800;line-height:1.1;white-space:nowrap;margin:0}
+.cnt span{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.3}
+.cnt.full{background:#2e7d32;color:#fff}
+.grid.full button.s0{opacity:.3}
 #toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));z-index:6;transform:translateX(-50%);background:#1a1d24;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:17px;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 tr.refund .amt{color:var(--acc)}
 .muted{color:var(--mute)}
@@ -153,7 +158,7 @@ tr.refund .amt{color:var(--acc)}
 <div class="act" style="margin-top:0"><button id="copy">Copier le résumé</button><button class="ghost" id="reset">Remettre l'exemple</button></div>
 <p class="note" id="copied" aria-live="polite"></p>
 <p class="note">« Mini € » fixe la remise minimum d'un tour (laissez vide pour la valeur par défaut, en gris). Le coefficient règle l'écart entre les tours : à 2, une équipe touche deux fois plus qu'à 1. Exemple pré-rempli : 64 doublettes à 10 €. Vos réglages restent enregistrés sur ce téléphone.</p>
-<p class="note">Version 18 du 13/12/2026</p>
+<p class="note">Version 19 du 13/12/2026</p>
 </section>
 </div>
 
